@@ -8,8 +8,7 @@ import axios from "axios";
 import { type FileItem, type SelectedFile, type Step, type WebContainerFileSystem } from "../types";
 import useWebContiner from "../hooks/useWebContainer";
 import PreviewFrame from "../components/PreviewFrame";
-import { backend_url } from "../config";
-
+const BACKEND_URL = `${import.meta.env.VITE_BACKEND_URL}`
 type Prompt = {
     role: 'user' | 'assistant',
     content: string
@@ -49,7 +48,7 @@ export default function BuilderPage({ prompt, onBack }: BuilderPageProps): JSX.E
             role: "user",
             content: followUp
         }
-        const stepsResponse = await axios.post(`${backend_url}/chat`, {
+        const stepsResponse = await axios.post(`${BACKEND_URL}/chat`, {
             messages: [
                 ...llmmessages, newMessage
             ]
@@ -64,7 +63,7 @@ export default function BuilderPage({ prompt, onBack }: BuilderPageProps): JSX.E
 
     async function init() {
         setLoading(true)
-        const resposne = await axios.post(`${backend_url}/template`, {
+        const resposne = await axios.post(`${BACKEND_URL}/template`, {
             prompt: prompt.trim()
         })
         const { prompts, uiPrompt } = resposne.data;
@@ -73,7 +72,7 @@ export default function BuilderPage({ prompt, onBack }: BuilderPageProps): JSX.E
 
         setContentLoading(true)
 
-        const stepsResponse = await axios.post(`${backend_url}/chat`, {
+        const stepsResponse = await axios.post(`${BACKEND_URL}/chat`, {
             messages: [...prompts.map((item: string) => {
                 return {
                     role: "user",
